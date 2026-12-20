@@ -52,3 +52,15 @@ it('builds tabs containing tab components', function () {
         ->and($array['tabs'][0]->getLabel())->toBe('General')
         ->and($array['tabs'][1]->toArray()['icon'])->toBe('shield');
 });
+
+it('shows a tab only when another field holds the given value', function () {
+    $tab = Tab::make('advanced')->visibleWhen('verification_type', 'phone');
+
+    expect($tab->toArray())
+        ->toMatchArray(['visibleWhen' => 'verification_type', 'visibleWhenValue' => 'phone']);
+});
+
+it('leaves a tab always visible by default', function () {
+    expect(Tab::make('general')->toArray())
+        ->toMatchArray(['visibleWhen' => null, 'visibleWhenValue' => null]);
+});

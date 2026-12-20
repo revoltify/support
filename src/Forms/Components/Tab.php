@@ -19,6 +19,10 @@ class Tab implements FormComponent
     /** @var list<FormComponent> */
     private array $schema = [];
 
+    private ?string $visibleWhen = null;
+
+    private mixed $visibleWhenValue = null;
+
     public static function make(string $key): self
     {
         $instance = new self;
@@ -58,6 +62,14 @@ class Tab implements FormComponent
         return $this;
     }
 
+    public function visibleWhen(string $field, mixed $value): self
+    {
+        $this->visibleWhen = $field;
+        $this->visibleWhenValue = $value;
+
+        return $this;
+    }
+
     public function getKey(): string
     {
         return $this->key;
@@ -85,6 +97,8 @@ class Tab implements FormComponent
             'icon' => $this->icon,
             'badge' => $this->badge,
             'schema' => $this->schema,
+            'visibleWhen' => $this->visibleWhen,
+            'visibleWhenValue' => $this->visibleWhenValue,
         ];
     }
 }
